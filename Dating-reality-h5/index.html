@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>你的择偶标准，现实吗？</title>
+<template id="__bundler_thumbnail"><svg viewBox="0 0 80 56" xmlns="http://www.w3.org/2000/svg"><rect width="80" height="56" fill="#FFEE32"/><rect x="10" y="8" width="60" height="40" fill="none" stroke="#000" stroke-width="3"/><rect x="14" y="12" width="52" height="12" fill="#FF90E8" stroke="#000" stroke-width="2"/><rect x="14" y="28" width="52" height="4" fill="#7FD4F5" stroke="#000" stroke-width="2"/><rect x="14" y="36" width="52" height="4" fill="#C7F77F" stroke="#000" stroke-width="2"/></svg></template>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Noto+Sans+SC:wght@400;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{font-family:'Noto Sans SC',sans-serif;background:#FFEE32;color:#000;min-height:100dvh;}
+.d{font-family:'Archivo Black','Noto Sans SC',sans-serif;}
+.m{font-family:'Space Mono',monospace;}
+/* nb cards */
+.nb{border:3px solid #000;box-shadow:6px 6px 0 #000;background:#fff;}
+.nb-y{border:3px solid #000;box-shadow:6px 6px 0 #000;background:#FFEE32;}
+.nb-p{border:3px solid #000;box-shadow:6px 6px 0 #000;background:#FF90E8;}
+.nb-b{border:3px solid #000;box-shadow:6px 6px 0 #000;background:#7FD4F5;}
+.nb-g{border:3px solid #000;box-shadow:6px 6px 0 #000;background:#C7F77F;}
+/* buttons */
+.btn{border:3px solid #000;box-shadow:6px 6px 0 #000;cursor:pointer;font-family:'Archivo Black','Noto Sans SC',sans-serif;transition:all .15s;}
+.btn:active{transform:translate(3px,3px);box-shadow:3px 3px 0 #000;}
+.pill{padding:.55rem 1rem;border:2.5px solid #000;font-size:13px;font-weight:700;font-family:'Noto Sans SC',sans-serif;background:#fff;cursor:pointer;transition:all .12s;box-shadow:3px 3px 0 #000;white-space:nowrap;}
+.pill.on{background:#FF5C8A;color:#fff;transform:translate(2px,2px);box-shadow:1px 1px 0 #000;}
+.pill:hover:not(.on){transform:translate(1px,1px);box-shadow:2px 2px 0 #000;}
+/* sliders */
+.sl{-webkit-appearance:none;appearance:none;width:100%;height:14px;background:#fff;outline:none;border:3px solid #000;display:block;}
+.sl::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:26px;height:26px;background:#FF5C8A;border:3px solid #000;cursor:pointer;border-radius:0;}
+.sl::-moz-range-thumb{width:26px;height:26px;background:#FF5C8A;border:3px solid #000;cursor:pointer;border-radius:0;}
+.dsl{-webkit-appearance:none;appearance:none;pointer-events:none;background:transparent;height:36px;position:absolute;width:100%;}
+.dsl::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:26px;height:26px;background:#FF5C8A;border:3px solid #000;cursor:pointer;border-radius:0;}
+.dsl::-moz-range-thumb{pointer-events:auto;width:26px;height:26px;background:#FF5C8A;border:3px solid #000;cursor:pointer;border-radius:0;}
+/* dividers */
+.div-b{border-bottom:2.5px solid #000;}
+.div-b:last-child{border-bottom:none;}
+/* layout helpers */
+.row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;}
+.row-c{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.pills{display:flex;flex-wrap:wrap;gap:8px;}
+.col{display:flex;flex-direction:column;}
+.hl{background:#000;color:#FFEE32;padding:2px 8px;}
+/* typography helpers */
+.label{font-size:14px;font-weight:900;}
+.small{font-size:11px;}
+.tiny{font-size:10px;}
+.u{text-decoration:underline;}
+.italic{font-style:italic;}
+/* spacing */
+.p4{padding:16px;}
+.p5{padding:20px;}
+.p6{padding:24px;}
+.px5{padding-left:20px;padding-right:20px;}
+.py6{padding-top:24px;padding-bottom:24px;}
+.mt1{margin-top:4px;}
+.mt2{margin-top:8px;}
+.mt3{margin-top:12px;}
+.mb1{margin-bottom:4px;}
+.mb2{margin-bottom:8px;}
+.mb3{margin-bottom:12px;}
+.gap3{gap:12px;}
+.gap5{gap:20px;}
+.stack{display:flex;flex-direction:column;gap:20px;}
+/* bar */
+.bar-track{height:16px;background:#fff;border:3px solid #000;}
+.bar-fill{height:100%;background:#000;}
+.bar-sm-track{height:8px;background:#fff;border:2px solid #000;}
+.bar-sm-fill{height:100%;background:#FF5C8A;}
+/* page */
+#root{display:flex;justify-content:center;min-height:100dvh;background:#FFEE32;}
+.page{width:100%;max-width:440px;}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="jelly-src/data.js"></script>
+<script src="jelly-src/calculate.js"></script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel">
+const {useState, useMemo} = React;
+
+function Pills({value, onChange, options}) {
+  return (
+    <div className="pills">
+      {options.map(o => (
+        <button key={o.value} onClick={() => onChange(o.value)}
+          className={`pill ${o.value === value ? 'on' : ''}`}>
+          {o.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function Field({label, readout, children}) {
+  return (
+    <div style={{padding:'12px 0', borderBottom:'2.5px solid #000'}}
+      className="field-row">
+      <div className="row" style={{marginBottom:10}}>
+        <span className="label">{label}</span>
+        {readout && <span className="m tiny" style={{fontWeight:700, background:'#000', color:'#FFEE32', padding:'2px 8px', whiteSpace:'nowrap'}}>{readout}</span>}
+      </div>
+      {children}
+    </div>
+  );
+}
+
+function SectionTag({bg, text, children}) {
+  return (
+    <div className="m tiny" style={{fontWeight:700, display:'inline-block', background:'#000', color: text || '#fff', padding:'3px 8px', marginBottom:12}}>
+      {children}
+    </div>
+  );
+}
+
+function Input({input, set, result, onSubmit}) {
+  return (
+    <div className="px5 stack" style={{paddingTop:24, paddingBottom:32}}>
+
+      {/* Hero */}
+      <div className="nb-p p5">
+        <div className="m tiny" style={{fontWeight:700, marginBottom:8}}>⚡ TOOL · v1.0 · 条件过滤器</div>
+        <h1 className="d" style={{fontSize:34, lineHeight:1.0, marginBottom:12}}>你的择偶标准，<br/>现实吗？？</h1>
+        <p style={{fontSize:13, fontWeight:700, lineHeight:1.5, marginBottom:10}}>
+          用数据看看：在你设定的条件下，这个城市里，理论上还剩下多少人符合你的要求。
+        </p>
+        <div className="m tiny hl" style={{display:'inline-block'}}>⚠ 只回答"把人数筛到多少" · 不评价你</div>
+      </div>
+
+      {/* 01 基础 */}
+      <div className="nb p5">
+        <SectionTag text="#FFEE32">01 // 基础设定</SectionTag>
+        <Field label="城市类型">
+          <Pills value={input.cityTier} onChange={v => set({cityTier:v})} options={[
+            {value:'一线城市', label:'一线'},
+            {value:'新一线城市', label:'新一线'},
+            {value:'二线及以下', label:'二线及以下'},
+          ]}/>
+        </Field>
+        <Field label="我感兴趣的性别">
+          <Pills value={input.interestedIn} onChange={v => set({interestedIn:v})} options={[
+            {value:'女性', label:'女性'},
+            {value:'男性', label:'男性'},
+          ]}/>
+        </Field>
+        <Field label="年龄区间" readout={`${input.ageMin}–${input.ageMax}岁`}>
+          <div style={{position:'relative', height:36, display:'flex', alignItems:'center'}}>
+            <div style={{position:'absolute', left:0, right:0, height:12, background:'#fff', borderTop:'3px solid #000', borderBottom:'3px solid #000'}}/>
+            <div style={{position:'absolute', height:12, background:'#FF5C8A', borderTop:'3px solid #000', borderBottom:'3px solid #000',
+              left:`${(input.ageMin-20)*5}%`, right:`${100-(input.ageMax-20)*5}%`}}/>
+            <input type="range" min="20" max="40" value={input.ageMin} className="dsl"
+              onChange={e => { const v=+e.target.value; if(v<=input.ageMax) set({ageMin:v}); }}/>
+            <input type="range" min="20" max="40" value={input.ageMax} className="dsl"
+              onChange={e => { const v=+e.target.value; if(v>=input.ageMin) set({ageMax:v}); }}/>
+          </div>
+        </Field>
+        <div style={{paddingBottom:4}}/>
+      </div>
+
+      {/* 02 硬性条件 */}
+      <div className="nb-b p5">
+        <SectionTag text="#7FD4F5">02 // 硬性条件</SectionTag>
+        <Field label="年薪不低于" readout={window.INCOME_LABELS[input.incomeIndex]}>
+          <input type="range" min="0" max="6" value={input.incomeIndex} className="sl"
+            onChange={e => set({incomeIndex:+e.target.value})}/>
+        </Field>
+        <Field label="学历不低于">
+          <Pills value={input.education} onChange={v => set({education:v})}
+            options={['大专','本科','硕士','博士'].map(x => ({value:x, label:x}))}/>
+        </Field>
+        <Field label="身高不低于">
+          <Pills value={String(input.heightMin)} onChange={v => set({heightMin:+v})}
+            options={[160,165,170,175,180].map(x => ({value:String(x), label:`${x}cm`}))}/>
+        </Field>
+        <Field label="房产要求">
+          <Pills value={input.housing} onChange={v => set({housing:v})} options={[
+            {value:'不限', label:'不限'},
+            {value:'有能力买房或共同买房', label:'有能力/共同'},
+            {value:'必须有房', label:'必须有房'},
+          ]}/>
+        </Field>
+        <Field label="婚姻状况要求">
+          <Pills value={input.marriage} onChange={v => set({marriage:v})} options={[
+            {value:'不限', label:'不限'},
+            {value:'无婚史', label:'无婚史'},
+          ]}/>
+        </Field>
+        <div style={{paddingBottom:4}}/>
+      </div>
+
+      {/* 03 生活方式 */}
+      <div className="nb-g p5">
+        <SectionTag text="#C7F77F">03 // 生活方式</SectionTag>
+        <Field label="是否要孩子">
+          <Pills value={input.children} onChange={v => set({children:v})} options={[
+            {value:'不限', label:'不限'},{value:'要孩子', label:'要孩子'},{value:'丁克', label:'丁克'},
+          ]}/>
+        </Field>
+        <Field label="是否接受宠物">
+          <Pills value={input.pets} onChange={v => set({pets:v})} options={[
+            {value:'不限', label:'不限'},{value:'喜欢猫', label:'🐱 猫'},{value:'喜欢狗', label:'🐶 狗'},{value:'不接受', label:'不接受'},
+          ]}/>
+        </Field>
+        <Field label="是否抽烟">
+          <Pills value={input.smoking} onChange={v => set({smoking:v})} options={[
+            {value:'不限', label:'不限'},{value:'偶尔可以', label:'偶尔'},{value:'完全不抽', label:'完全不抽'},
+          ]}/>
+        </Field>
+        <Field label="是否喝酒">
+          <Pills value={input.drinking} onChange={v => set({drinking:v})} options={[
+            {value:'不限', label:'不限'},{value:'偶尔可以', label:'偶尔'},{value:'完全不喝', label:'完全不喝'},
+          ]}/>
+        </Field>
+        <Field label="颜值要求">
+          <Pills value={input.looks} onChange={v => set({looks:v})} options={[
+            {value:'不限', label:'不限'},{value:'顺眼即可', label:'顺眼即可'},{value:'明显好看', label:'明显好看'},
+          ]}/>
+        </Field>
+        <div style={{paddingBottom:4}}/>
+      </div>
+
+      {/* CTA */}
+      <button onClick={onSubmit} className="btn"
+        style={{width:'100%', background:'#FF5C8A', color:'#fff', padding:'18px 20px',
+          display:'flex', justifyContent:'space-between', alignItems:'center'}}>
+        <span className="d" style={{fontSize:18}}>查看结果 →</span>
+        <span className="m" style={{fontSize:15, fontWeight:700, whiteSpace:'nowrap'}}>
+          ≈ {result ? window.formatRange(result.range) : '—'}
+        </span>
+      </button>
+      <p style={{fontSize:11, fontWeight:700, textAlign:'center'}}>基于公开统计 · 仅作参考</p>
+    </div>
+  );
+}
+
+function Result({input, result, onBack, onReset}) {
+  const isAbsurd = result.range.max < 5;
+  const pct = (result.range.min + result.range.max) / 2 / result.basePopulation;
+
+  return (
+    <div className="px5 stack" style={{paddingTop:24, paddingBottom:40}}>
+
+      {/* top bar */}
+      <div className="row-c">
+        <button onClick={onBack} className="pill">← 回去改</button>
+        <span className="m tiny" style={{fontWeight:700, letterSpacing:'0.15em'}}>RESULT // 结果</span>
+      </div>
+
+      {/* 主结果 */}
+      <div className="nb-p p6">
+        <div className="m tiny" style={{fontWeight:700, marginBottom:8}}>在你设定的条件下：</div>
+        <div style={{fontSize:13, fontWeight:700, marginBottom:12}}>
+          在 <span className="hl">{input.cityTier}</span> 里，符合条件的{input.interestedIn}约有——
+        </div>
+        <div className="d" style={{fontSize:56, lineHeight:0.9, fontVariantNumeric:'tabular-nums', letterSpacing:'-0.02em'}}>
+          {window.formatRange(result.range)}
+        </div>
+        <div style={{fontSize:15, fontWeight:900, marginTop:12}}>人 ≈ 理论剩余</div>
+      </div>
+
+      {/* 占比 */}
+      <div className="nb-y p4">
+        <div className="row" style={{marginBottom:8}}>
+          <span className="m tiny" style={{fontWeight:700}}>占城市总人口</span>
+          <span className="d" style={{fontSize:22}}>
+            {pct < 0.00001 ? '< 0.001' : (pct*100).toFixed(pct < 0.001 ? 4 : 2)}%
+          </span>
+        </div>
+        <div className="bar-track"><div className="bar-fill" style={{width:`${Math.max(0.5, Math.min(100, pct*100*50))}%`}}/></div>
+        <div className="row" style={{marginTop:6}}>
+          <span className="m tiny" style={{fontWeight:700}}>基数 {window.formatNumber(result.basePopulation)}</span>
+          <span className="m tiny" style={{fontWeight:700}}>↑ 放大 50×</span>
+        </div>
+      </div>
+
+      {/* 样本过少 */}
+      {isAbsurd && (
+        <div className="nb p4" style={{background:'#FF5C8A', borderColor:'#000'}}>
+          <div className="d" style={{fontSize:16, color:'#fff', marginBottom:8}}>⚠ 样本过少</div>
+          <p style={{fontSize:12, fontWeight:700, color:'#fff', lineHeight:1.6, marginBottom:8}}>
+            当前条件组合在现有数据中样本过少，无法给出准确数量，但现实中可能存在。
+          </p>
+          <p style={{fontSize:12, fontStyle:'italic', color:'#fff', lineHeight:1.6}}>
+            "我很尊敬你的选择，但也别搁这许愿啊——这样的人组个局，可能得全国摇人。"
+          </p>
+        </div>
+      )}
+
+      {/* 条件拆解 */}
+      <div className="nb p5">
+        <div className="row-c" style={{marginBottom:12}}>
+          <div className="m tiny hl" style={{fontWeight:700}}>04 // 条件拆解</div>
+          <span className="m tiny" style={{fontWeight:700}}>按影响排序 ↓</span>
+        </div>
+        {result.reductions.length === 0 ? (
+          <div style={{fontSize:13, fontWeight:700, lineHeight:1.7, padding:'12px 0'}}>
+            你没有收紧任何条件——<br/>
+            这是<span style={{background:'#FFEE32', padding:'0 4px'}}>基线人数</span>。<br/>
+            <span style={{fontSize:11, marginTop:4, display:'inline-block'}}>回去调一条看看 👀</span>
+          </div>
+        ) : result.reductions.map((r, i) => (
+          <div key={r.key} className="div-b" style={{padding:'10px 0'}}>
+            <div className="row" style={{marginBottom:6}}>
+              <span style={{fontSize:13, fontWeight:900}}>#{String(i+1).padStart(2,'0')} {r.key}</span>
+              <span className="m" style={{fontSize:13, fontWeight:700, background:'#FF5C8A', color:'#fff', padding:'0 8px', whiteSpace:'nowrap'}}>
+                -{Math.round(r.reduce*100)}%
+              </span>
+            </div>
+            <div className="bar-sm-track"><div className="bar-sm-fill" style={{width:`${r.reduce*100}%`}}/></div>
+          </div>
+        ))}
+      </div>
+
+      {/* 下一步 */}
+      <div className="nb-g p5">
+        <div className="m tiny hl" style={{display:'inline-block', color:'#C7F77F', marginBottom:12}}>→ 下一步</div>
+        <div className="d" style={{fontSize:22, lineHeight:1.1, marginBottom:8}}>
+          如果你放宽其中一条，<br/>会发生什么？
+        </div>
+        <p style={{fontSize:12, fontWeight:700, lineHeight:1.6, marginBottom:12}}>
+          回去改一改，数字会实时更新。<br/>工具不会告诉你该怎么选。
+        </p>
+        <button onClick={onBack} className="btn"
+          style={{background:'#000', color:'#FFEE32', padding:'10px 16px', fontSize:14}}>
+          回去调整 →
+        </button>
+      </div>
+
+      {/* 关于数字 */}
+      <div className="nb p4">
+        <div className="m tiny" style={{fontWeight:700, letterSpacing:'0.15em', marginBottom:8}}>// 关于这个数字</div>
+        <p style={{fontSize:12, fontWeight:500, lineHeight:1.7, marginBottom:8}}>
+          这个结果表示：如果逐条按你填写的条件进行筛选，在统计意义上仍然存在的人数规模。
+        </p>
+        <p style={{fontSize:12, fontWeight:500, lineHeight:1.7}}>
+          它<b style={{background:'#FFEE32', padding:'0 3px'}}>不代表</b>你一定能认识这些人，
+          也<b style={{background:'#FFEE32', padding:'0 3px'}}>不代表</b>你会被这些人选择。
+        </p>
+      </div>
+
+      {/* 免责 */}
+      <div style={{fontSize:11, fontWeight:700, textAlign:'center', lineHeight:1.8}}>
+        本工具为<span className="u">条件过滤估算器</span> · 数据基于公开统计与合理估算<br/>
+        仅用于描述特定城市与条件下的人群规模变化<br/>
+        不涉及现实关系推进 · 个人能力 · 结果预测
+      </div>
+
+      {/* 底部按钮 */}
+      <div style={{display:'flex', gap:12}}>
+        <button onClick={onBack} className="btn d"
+          style={{flex:1, background:'#000', color:'#FFEE32', padding:'16px', fontSize:16}}>
+          ← 修改条件
+        </button>
+        <button onClick={onReset} className="btn d"
+          style={{background:'#fff', color:'#000', padding:'16px 20px', fontSize:14}}>
+          重置
+        </button>
+      </div>
+
+    </div>
+  );
+}
+
+function App() {
+  const [step, setStep] = useState('input');
+  const [input, setInput] = useState(window.DEFAULT_INPUT);
+  const result = useMemo(() => window.calculatePopulation(input), [input]);
+  const set = p => setInput({...input, ...p});
+  const reset = () => setInput(window.DEFAULT_INPUT);
+  const toTop = () => window.scrollTo(0, 0);
+  return (
+    <div id="root">
+      <div className="page">
+        {step === 'input'
+          ? <Input input={input} set={set} result={result} onSubmit={() => { setStep('result'); toTop(); }}/>
+          : <Result input={input} result={result}
+              onBack={() => { setStep('input'); toTop(); }}
+              onReset={() => { reset(); setStep('input'); toTop(); }}/>
+        }
+      </div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>
